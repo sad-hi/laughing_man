@@ -11,13 +11,18 @@ firstSquare.addEventListener("click", ()=>{
     alert("OMG YOU CLICKED ME");
 });
 
+//helper function: returns a random color
+function getColor(){
+    let r = parseInt(Math.random() * 256);
+    let g = parseInt(Math.random() * 256);
+    let b = parseInt(Math.random() * 256);
+    return "rgb(" + r + "," + g + "," + b + ")";
+};
+
 function mouseHover(event){
     if(this.id === "square"){
         if (event.type === "mouseover"){
-            this.style.backgroundColor = "green";
-        }
-        else{
-            this.style.backgroundColor = "red";
+            this.style.backgroundColor = getColor();
         }
     }
     else{
@@ -57,13 +62,15 @@ Array.from(box.children).forEach(
         let x = parseInt(element.style.left);
         let y = parseInt(element.style.top);
         setInterval(()=>{
-                        if(x<=0 || x >= 450){
+             if(x<=0 || x >= 450){
                 dx *=-1;
-                changeColor(element);
+                element.style.backgroundColor = getColor();
+                element.style.borderColor = getColor();
             }
             if(y<=0 || y >= 350){
                 dy*=-1;
-                changeColor(element);
+                element.style.backgroundColor = getColor();
+                element.style.borderColor = getColor();
             }
             x = x+dx;
             y = y+dy;
