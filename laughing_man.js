@@ -12,13 +12,23 @@ firstSquare.addEventListener("click", ()=>{
 });
 
 function mouseHover(event){
-    if (event.type === "mouseover"){
-        this.src = "Orochimaru.jpg";
+    if(this.id === "square"){
+        if (event.type === "mouseover"){
+            this.style.backgroundColor = "green";
+        }
+        else{
+            this.style.backgroundColor = "red";
+        }
     }
     else{
-        this.src = "laughing_man.jpg";
+        if (event.type === "mouseover"){
+            this.src = "Orochimaru.jpg";
+        }
+        else{
+            this.src = "laughing_man.jpg";
+        }
     }
-}
+};
 //All other Squares
 let box = document.querySelector("#box");
 for(let i =0;i<SQUARE_COUNT;i++){
