@@ -11,6 +11,14 @@ firstSquare.addEventListener("click", ()=>{
     alert("OMG YOU CLICKED ME");
 });
 
+function mouseHover(event){
+    if (event.type === "mouseover"){
+        this.src = "Orochimaru.jpg";
+    }
+    else{
+        this.src = "laughing_man.jpg";
+    }
+}
 //All other Squares
 let box = document.querySelector("#box");
 for(let i =0;i<SQUARE_COUNT;i++){
@@ -20,6 +28,8 @@ for(let i =0;i<SQUARE_COUNT;i++){
     square.className = "square";
     square.style.left = "225px";
     square.style.top = "175px";
+    square.addEventListener("mouseover", mouseHover);
+    square.addEventListener("mouseout", mouseHover);
     box.appendChild(square);
 }
 
