@@ -34,6 +34,10 @@ function mouseHover(event){
         }
     }
 };
+
+firstSquare.addEventListener("mouseover", mouseHover);
+firstSquare.addEventListener("mouseout", mouseHover);
+
 //All other Squares
 let box = document.querySelector("#box");
 for(let i =0;i<SQUARE_COUNT;i++){
@@ -47,13 +51,6 @@ for(let i =0;i<SQUARE_COUNT;i++){
     square.addEventListener("mouseout", mouseHover);
     box.appendChild(square);
 }
-
-function changeColor(event) {
-    let r = parseInt(Math.random() * 256);
-    let g = parseInt(Math.random() * 256);
-    let b = parseInt(Math.random() * 256);
-    box.style.borderColor = "rgb(" + r + "," + g + "," + b + ")";
-};
 
 Array.from(box.children).forEach(
     (element) =>{
